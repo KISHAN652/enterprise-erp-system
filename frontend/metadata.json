@@ -1,0 +1,6 @@
+{
+  "name": "Enterprise ERP System",
+  "description": "A world-class, custom enterprise-grade ERP system featuring inventory, sales, service, employee management, real-time analytics, and role-based access control.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

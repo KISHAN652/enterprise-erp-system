@@ -1,0 +1,112 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  /* Overwrite blue to Primary Purple (#7F5AFD) */
+  --color-blue-50: #f1f3ff;
+  --color-blue-100: #e0e4ff;
+  --color-blue-200: #c7d2fe;
+  --color-blue-300: #a5b4fc;
+  --color-blue-400: #818cf8;
+  --color-blue-500: #a78bfa;
+  --color-blue-600: #7f5afd;
+  --color-blue-700: #6d4ae0;
+  --color-blue-800: #5b3cc4;
+  --color-blue-900: #4c32a3;
+  --color-blue-950: #2d1e66;
+  
+  /* Overwrite indigo to Primary Purple / Light Purple */
+  --color-indigo-50: #f1f3ff;
+  --color-indigo-100: #e0e4ff;
+  --color-indigo-200: #c7d2fe;
+  --color-indigo-500: #a78bfa;
+  --color-indigo-600: #7f5afd;
+  --color-indigo-700: #6d4ae0;
+  
+  /* Overwrite slate neutral colors to Light Lavender / Very Light */
+  --color-slate-50: #f8faff;
+  --color-slate-100: #f1f3ff;
+  
+  /* Custom theme colors */
+  --color-theme-purple: #7f5afd;
+  --color-theme-light-purple: #a78bfa;
+  --color-theme-pink: #ff7eb6;
+  --color-theme-sky: #6ec6ff;
+  --color-theme-cyan: #4cc9f0;
+  --color-theme-blue: #3a86ff;
+  --color-theme-white: #ffffff;
+  
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-float-delayed: float 6s ease-in-out infinite 3s;
+  --animate-spin-slow: spin-slow 25s linear infinite;
+  --animate-spin-slow-reverse: spin-slow-reverse 35s linear infinite;
+  --animate-pulse-slow: pulse-slow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-scan: scan 3s ease-in-out infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-15px) rotate(2deg); }
+  }
+  @keyframes spin-slow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes spin-slow-reverse {
+    from { transform: rotate(360deg); }
+    to { transform: rotate(0deg); }
+  }
+  @keyframes pulse-slow {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.7; }
+  }
+  @keyframes scan {
+    0%, 100% { top: 0%; }
+    50% { top: 100%; }
+  }
+}
+
+/* Custom premium scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.3);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(59, 130, 246, 0.2);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(59, 130, 246, 0.4);
+}
+
+/* Shimmer effect helper */
+@keyframes shimmer {
+  100% { transform: translateX(100%); }
+}
+.animate-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.animate-shimmer::after {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  transform: translateX(-100%);
+  background-image: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.05) 20%,
+    rgba(255, 255, 255, 0.1) 60%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  content: '';
+  animation: shimmer 2.5s infinite;
+}
+
